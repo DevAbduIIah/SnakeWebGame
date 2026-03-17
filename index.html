@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON SERPENT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Background Effects -->
+        <div class="grid-bg"></div>
+        <div class="scanlines"></div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="screen-content">
+                <h1 class="title glitch" data-text="NEON SERPENT">NEON SERPENT</h1>
+                <p class="subtitle">[ CYBERPUNK SNAKE ]</p>
+                <div class="high-score-display">
+                    <span class="label">HIGH SCORE</span>
+                    <span id="high-score-start" class="value">0</span>
+                </div>
+
+                <!-- Game Mode Selection -->
+                <div class="selector-group">
+                    <span class="label">GAME MODE</span>
+                    <div class="selector-options mode-options">
+                        <button class="mode-btn active" data-mode="classic">
+                            <span class="mode-icon">&#9654;</span>
+                            <span class="mode-name">CLASSIC</span>
+                            <span class="mode-desc">Standard gameplay</span>
+                        </button>
+                        <button class="mode-btn" data-mode="speed">
+                            <span class="mode-icon">&#9889;</span>
+                            <span class="mode-name">SPEED</span>
+                            <span class="mode-desc">Aggressive acceleration</span>
+                        </button>
+                        <button class="mode-btn" data-mode="walls">
+                            <span class="mode-icon">&#9632;</span>
+                            <span class="mode-name">WALLS</span>
+                            <span class="mode-desc">Obstacles on board</span>
+                        </button>
+                        <button class="mode-btn" data-mode="infinite">
+                            <span class="mode-icon">&#8734;</span>
+                            <span class="mode-name">NO WALLS</span>
+                            <span class="mode-desc">Wrap-around edges</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Snake Skin Selection -->
+                <div class="selector-group">
+                    <span class="label">SNAKE SKIN</span>
+                    <div class="skin-selector">
+                        <button class="skin-btn active" data-skin="neon" title="Neon">
+                            <div class="skin-preview neon-preview"></div>
+                            <span class="skin-name">NEON</span>
+                        </button>
+                        <button class="skin-btn" data-skin="plasma" title="Plasma">
+                            <div class="skin-preview plasma-preview"></div>
+                            <span class="skin-name">PLASMA</span>
+                        </button>
+                        <button class="skin-btn" data-skin="matrix" title="Matrix">
+                            <div class="skin-preview matrix-preview"></div>
+                            <span class="skin-name">MATRIX</span>
+                        </button>
+                        <button class="skin-btn" data-skin="fire" title="Fire">
+                            <div class="skin-preview fire-preview"></div>
+                            <span class="skin-name">FIRE</span>
+                        </button>
+                        <button class="skin-btn" data-skin="rainbow" title="Rainbow">
+                            <div class="skin-preview rainbow-preview"></div>
+                            <span class="skin-name">RAINBOW</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Difficulty Selection -->
+                <div class="selector-group compact">
+                    <span class="label">DIFFICULTY</span>
+                    <div class="difficulty-options">
+                        <button class="diff-btn" data-difficulty="easy">EASY</button>
+                        <button class="diff-btn active" data-difficulty="normal">NORMAL</button>
+                        <button class="diff-btn" data-difficulty="hard">HARD</button>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="neon-btn">
+                    <span>START GAME</span>
+                </button>
+                <div class="controls-hint">
+                    <p>WASD or ARROW KEYS to move</p>
+                    <p>SPACE or P to pause</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-hud">
+                <div class="hud-item">
+                    <span class="hud-label">SCORE</span>
+                    <span id="score" class="hud-value">0</span>
+                </div>
+                <div class="hud-item center">
+                    <span id="level" class="level-indicator">LEVEL 1</span>
+                    <span id="mode-indicator" class="mode-badge">CLASSIC</span>
+                </div>
+                <div class="hud-item right">
+                    <span class="hud-label">HIGH</span>
+                    <span id="high-score-game" class="hud-value">0</span>
+                </div>
+            </div>
+            <div class="canvas-wrapper">
+                <canvas id="game-canvas"></canvas>
+                <div id="pause-overlay" class="overlay hidden">
+                    <div class="overlay-content">
+                        <h2 class="glitch" data-text="PAUSED">PAUSED</h2>
+                        <p>Press SPACE or P to resume</p>
+                        <button id="resume-btn" class="neon-btn small">RESUME</button>
+                        <button id="quit-btn" class="neon-btn small secondary">QUIT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen">
+            <div class="screen-content">
+                <h1 class="title game-over-title glitch" data-text="GAME OVER">GAME OVER</h1>
+                <div class="final-score">
+                    <span class="label">FINAL SCORE</span>
+                    <span id="final-score" class="value large">0</span>
+                </div>
+                <div id="new-high-score" class="new-record hidden">
+                    <span class="trophy">&#9733;</span>
+                    <span>NEW HIGH SCORE!</span>
+                    <span class="trophy">&#9733;</span>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">LENGTH</span>
+                        <span id="final-length" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">LEVEL</span>
+                        <span id="final-level" class="stat-value">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">MODE</span>
+                        <span id="final-mode" class="stat-value">CLASSIC</span>
+                    </div>
+                </div>
+                <button id="restart-btn" class="neon-btn">
+                    <span>PLAY AGAIN</span>
+                </button>
+                <button id="menu-btn" class="neon-btn secondary">
+                    <span>MAIN MENU</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
